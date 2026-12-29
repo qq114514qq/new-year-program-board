@@ -31,7 +31,7 @@
                         PaneDisplayMode="Left"
                         IsBackButtonVisible="Collapsed"
                         IsSettingsVisible="False"
-                        PaneBackground="#141824"
+                        RequestedTheme="Dark"
                         Background="Transparent"
                         SelectionChanged="OnSelectionChanged">
             <NavigationView.MenuItems>
