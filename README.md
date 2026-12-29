@@ -70,17 +70,19 @@
 
 ## 五、本地构建（可选）
 
-需要 Windows 10/11 + Visual Studio 2022（含 .NET 8 与 Windows App SDK 工作负载），或命令行：
+仓库根目录的 `global.json` 固定 .NET 8 SDK，避免较新 SDK 不接受 Windows App SDK 1.5 的旧 RID。
 
-```powershell
-dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true -o publish
-```
-
-产物：`publish\NewYearProgramBoard.exe`。
-
-若 `dotnet publish` 在 WinUI 3 上报错，可使用官方未打包 MSBuild 方案（CI 文件里也附了完整备用步骤）：
+需要 Windows 10/11 + Visual Studio 2022/2026（含 .NET 8 与 Windows App SDK 工作负载）。推荐使用与 CI 一致的官方未打包 MSBuild 方案（走 VS 进程内 XAML 编译器，避免 1.5 版 `dotnet publish` 下 `XamlCompiler.exe` 静默退出的问题）：
 
 ```powershell
 msbuild NewYearProgramBoard.sln /t:Restore /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
 msbuild NewYearProgramBoard.sln /t:Publish /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true /p:PublishDir=publish\
+```
+
+产物：`publish\NewYearProgramBoard.exe`（单文件约 154 MB，内嵌 .NET 8、Windows App SDK 运行时与默认 `programs.txt`）。
+
+若后续工具链升级后 `dotnet publish` 可用，也可使用（CI 文件里附了备用步骤）：
+
+```powershell
+dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true -o publish
 ```
