@@ -24,7 +24,7 @@ jobs:
         run: >
           dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj
           -c Release -r win-x64 --self-contained true
-          -p:WindowsPackageType=None -p:PublishSingleFile=true
+          -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
           -o publish
 
@@ -33,7 +33,7 @@ jobs:
       #   shell: pwsh
       #   run: >
       #     msbuild NewYearProgramBoard.sln /t:Restore
-      #     /p:Configuration=Release /p:RuntimeIdentifier=win-x64
+      #     /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
       #     /p:WindowsPackageType=None /p:SelfContained=true
       #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
       #     /p:IncludeNativeLibrariesForSelfExtract=true
@@ -42,7 +42,7 @@ jobs:
       #   shell: pwsh
       #   run: >
       #     msbuild NewYearProgramBoard.sln /t:Publish
-      #     /p:Configuration=Release /p:RuntimeIdentifier=win-x64
+      #     /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
       #     /p:WindowsPackageType=None /p:SelfContained=true
       #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
       #     /p:IncludeNativeLibrariesForSelfExtract=true

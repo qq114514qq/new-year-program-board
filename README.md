@@ -73,7 +73,7 @@
 需要 Windows 10/11 + Visual Studio 2022（含 .NET 8 与 Windows App SDK 工作负载），或命令行：
 
 ```powershell
-dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj -c Release -r win-x64 --self-contained true -p:WindowsPackageType=None -p:PublishSingleFile=true -o publish
+dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true -o publish
 ```
 
 产物：`publish\NewYearProgramBoard.exe`。
@@ -81,6 +81,6 @@ dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj -c Release -r win-
 若 `dotnet publish` 在 WinUI 3 上报错，可使用官方未打包 MSBuild 方案（CI 文件里也附了完整备用步骤）：
 
 ```powershell
-msbuild NewYearProgramBoard.sln /t:Restore /p:Configuration=Release /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
-msbuild NewYearProgramBoard.sln /t:Publish /p:Configuration=Release /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true /p:PublishDir=publish\
+msbuild NewYearProgramBoard.sln /t:Restore /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
+msbuild NewYearProgramBoard.sln /t:Publish /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64 /p:WindowsPackageType=None /p:SelfContained=true /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true /p:PublishDir=publish\
 ```

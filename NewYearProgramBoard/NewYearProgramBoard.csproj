@@ -24,6 +24,9 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <!-- 只声明 win-x64，避免 Windows App SDK 注入的旧 win10-* RID 在较新 SDK 下触发 NETSDK1083 -->
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- 自包含模式要求 x64 平台，不能是 AnyCPU -->
+    <Platforms>x64</Platforms>
+    <Platform Condition="'$(Platform)' == 'AnyCPU'">x64</Platform>
     <DebugType>embedded</DebugType>
     <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
   </PropertyGroup>
