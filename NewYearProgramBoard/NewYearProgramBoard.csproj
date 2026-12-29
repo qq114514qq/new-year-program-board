@@ -10,6 +10,8 @@
     <UseWinUI>true</UseWinUI>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <!-- Release 下 WinRT 源生成器会产生 unsafe 代码，需要开启此选项 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <!-- 免安装：不打 MSIX 包，不要求签名证书，直接产出可双击运行的 exe -->
     <WindowsPackageType>None</WindowsPackageType>

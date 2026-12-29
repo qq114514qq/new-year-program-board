@@ -18,35 +18,39 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      # 主方案：Windows App SDK 1.5 + .NET 8 支持 dotnet publish 未打包单文件自包含应用
+      - name: 定位 Visual Studio MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      # 官方未打包发布方案：使用 VS 工具链的进程内 XAML 编译器，
+      # 避免 Windows App SDK 1.5 在 dotnet publish 下 XamlCompiler.exe 静默退出的问题
+      - name: 还原（MSBuild 未打包方案）
+        shell: pwsh
+        run: >
+          msbuild NewYearProgramBoard.sln /t:Restore
+          /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
+          /p:WindowsPackageType=None /p:SelfContained=true
+          /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
+          /p:IncludeNativeLibrariesForSelfExtract=true
+
       - name: 发布免安装单文件 exe
         shell: pwsh
         run: >
-          dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj
-          -c Release -r win-x64 --self-contained true
-          -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -o publish
+          msbuild NewYearProgramBoard.sln /t:Publish
+          /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
+          /p:WindowsPackageType=None /p:SelfContained=true
+          /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
+          /p:IncludeNativeLibrariesForSelfExtract=true
+          /p:PublishDir="$((Get-Location).Path)\publish\"
 
-      # 若上面的 dotnet publish 在 WinUI 3 上不可用，注释掉上面两步并启用下面两步（官方未打包 MSBuild 方案）：
-      # - name: 还原（MSBuild 备用方案）
+      # 若 VS 工具链升级后 dotnet publish 可用，可注释掉上面四步并启用下面两步：
+      # - name: 发布（dotnet publish 方案）
       #   shell: pwsh
       #   run: >
-      #     msbuild NewYearProgramBoard.sln /t:Restore
-      #     /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
-      #     /p:WindowsPackageType=None /p:SelfContained=true
-      #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
-      #     /p:IncludeNativeLibrariesForSelfExtract=true
-      #
-      # - name: 发布（MSBuild 备用方案）
-      #   shell: pwsh
-      #   run: >
-      #     msbuild NewYearProgramBoard.sln /t:Publish
-      #     /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
-      #     /p:WindowsPackageType=None /p:SelfContained=true
-      #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
-      #     /p:IncludeNativeLibrariesForSelfExtract=true
-      #     /p:PublishDir=publish\
+      #     dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj
+      #     -c Release -r win-x64 --self-contained true
+      #     -p:Platform=x64 -p:WindowsPackageType=None -p:PublishSingleFile=true
+      #     -p:IncludeNativeLibrariesForSelfExtract=true
+      #     -o publish
 
       - name: 上传单文件 exe 产物
         uses: actions/upload-artifact@v4
