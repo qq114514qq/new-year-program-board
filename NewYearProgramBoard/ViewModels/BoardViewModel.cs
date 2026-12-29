@@ -19,7 +19,7 @@ public sealed class BoardViewModel : INotifyPropertyChanged
 
     public BoardViewModel()
     {
-        _nextProgramCommand = new RelayCommand(NextProgram, () => Programs.Count > 0);
+        _nextProgramCommand = new RelayCommand(MoveToNextProgram, () => Programs.Count > 0);
         OpenGeneralSettingsCommand = new RelayCommand(() => OpenSettingsRequested?.Invoke(this, "Other"));
         OpenProgramSettingsCommand = new RelayCommand(() => OpenSettingsRequested?.Invoke(this, "Program"));
     }
@@ -110,7 +110,7 @@ public sealed class BoardViewModel : INotifyPropertyChanged
     }
 
     /// <summary>切换到下一个节目，播完最后一个后回到第一个。</summary>
-    public void NextProgram()
+    public void MoveToNextProgram()
     {
         if (Programs.Count == 0)
         {
