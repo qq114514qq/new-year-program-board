@@ -30,7 +30,8 @@ public sealed partial class CapsuleWindow : Window
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _timer.Tick += OnTick;
-        Loaded += (_, _) =>
+        // Window 本身不是 FrameworkElement，需在根 Border 上订阅 Loaded
+        CapsuleBorder.Loaded += (_, _) =>
         {
             UpdateContent(showArrow: false);
             OnTick(this, EventArgs.Empty);

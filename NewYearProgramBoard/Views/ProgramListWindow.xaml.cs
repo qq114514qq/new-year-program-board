@@ -17,7 +17,8 @@ public sealed partial class ProgramListWindow : Window
         _viewModel = viewModel;
         Root.DataContext = viewModel;
         _viewModel.ProgramsChanged += (_, _) => UpdateHint();
-        Loaded += (_, _) => UpdateHint();
+        // Window 本身不是 FrameworkElement，需在根 Grid 上订阅 Loaded
+        Root.Loaded += (_, _) => UpdateHint();
     }
 
     private void UpdateHint()

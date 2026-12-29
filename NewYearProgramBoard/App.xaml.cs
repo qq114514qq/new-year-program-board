@@ -24,7 +24,6 @@ public partial class App : Application
             _viewModel = new BoardViewModel();
             _manager = new WindowManager(_viewModel);
             _manager.Initialize();
-            MainWindow = _manager.MainWindow;
             await _viewModel.InitializeAsync();
         }
         catch (Exception ex)
