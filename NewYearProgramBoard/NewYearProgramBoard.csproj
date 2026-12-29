@@ -18,6 +18,8 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- 单文件发布：把托管 DLL 与原生 DLL 都嵌进一个 exe -->
     <PublishSingleFile>true</PublishSingleFile>
+    <!-- Windows App SDK 1.5 单文件发布要求开启（仅用于内嵌 resources.pri，不会生成 MSIX 包） -->
+    <EnableMsixTooling>true</EnableMsixTooling>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <!-- 只声明 win-x64，避免 Windows App SDK 注入的旧 win10-* RID 在较新 SDK 下触发 NETSDK1083 -->
