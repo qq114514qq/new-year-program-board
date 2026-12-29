@@ -1,0 +1,46 @@
+<Window
+    x:Class="NewYearProgramBoard.Views.CapsuleWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 常驻胶囊 A：无边框、置顶、右上角，由 DispatcherTimer 控制显示节奏 -->
+    <Border x:Name="CapsuleBorder"
+            CornerRadius="18"
+            Background="#F21B1F2E"
+            BorderBrush="#40FFFFFF"
+            BorderThickness="1"
+            Padding="20,8">
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Ellipse Width="10" Height="10" Fill="#FFFFB74D" VerticalAlignment="Center" Margin="0,0,14,0" />
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="MainText"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="White"
+                           TextTrimming="CharacterEllipsis"
+                           Text="暂无节目" />
+                <TextBlock x:Name="SubText"
+                           FontSize="13"
+                           Foreground="#B8C2D6"
+                           Margin="0,2,0,0"
+                           Text="请导入 programs.txt" />
+            </StackPanel>
+
+            <TextBlock x:Name="ClockText"
+                       Grid.Column="2"
+                       FontSize="15"
+                       Foreground="#8FA3C4"
+                       VerticalAlignment="Center"
+                       Margin="14,0,0,0"
+                       Text="--:--" />
+        </Grid>
+    </Border>
+
+</Window>

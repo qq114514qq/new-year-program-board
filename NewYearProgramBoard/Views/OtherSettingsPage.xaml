@@ -1,0 +1,35 @@
+<Page
+    x:Class="NewYearProgramBoard.Views.OtherSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Padding="24,20" Spacing="14">
+            <TextBlock Text="其它"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Foreground="White" />
+            <TextBlock x:Name="SourceText"
+                       FontSize="14"
+                       Foreground="#B8C2D6"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="窗口默认无边框、置顶并钉在右上角；若希沃白板切换全屏导致胶囊被遮挡，可点下面的按钮重新置顶。"
+                       FontSize="14"
+                       Foreground="#9FB0CC"
+                       TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="重新置顶全部窗口"
+                        CornerRadius="6"
+                        Click="OnRePinClick" />
+                <Button Content="立即显示胶囊"
+                        CornerRadius="6"
+                        Click="OnShowCapsuleClick" />
+                <Button Content="立即收起胶囊"
+                        CornerRadius="6"
+                        Click="OnHideCapsuleClick" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+</Page>

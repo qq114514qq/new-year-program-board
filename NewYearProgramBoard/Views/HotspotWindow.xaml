@@ -1,0 +1,23 @@
+<Window
+    x:Class="NewYearProgramBoard.Views.HotspotWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 近全透明直角热区 C：1/255 的白色使触摸命中稳定，肉眼几乎不可见 -->
+    <Grid Background="#01FFFFFF">
+        <Button x:Name="HotspotButton"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Background="Transparent"
+                BorderThickness="0"
+                CornerRadius="0"
+                Padding="0"
+                Click="OnHotspotClick"
+                ToolTipService.ToolTip="点击打开节目表">
+            <Rectangle x:Name="HotspotGlyph" Width="18" Height="18" Fill="#14FFFFFF" />
+        </Button>
+    </Grid>
+
+</Window>

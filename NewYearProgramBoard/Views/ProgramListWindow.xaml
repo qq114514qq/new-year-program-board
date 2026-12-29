@@ -1,0 +1,98 @@
+<Window
+    x:Class="NewYearProgramBoard.Views.ProgramListWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:NewYearProgramBoard.Models">
+
+    <!-- 节目表面板：ListView 绑定 ObservableCollection<ProgramItem>，底部按钮全部使用命令 -->
+    <Grid x:Name="Root"
+          Background="#F21B1F2E"
+          BorderBrush="#40FFFFFF"
+          BorderThickness="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Padding="20,16,20,12" BorderBrush="#26FFFFFF" BorderThickness="0,0,0,1">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="元旦节目表"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                    <TextBlock x:Name="CurrentHintText"
+                               FontSize="13"
+                               Foreground="#9FB0CC"
+                               Margin="0,4,0,0"
+                               Text="暂无节目" />
+                </StackPanel>
+                <Button Content="收起"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        CornerRadius="6"
+                        Click="OnCloseClick" />
+            </Grid>
+        </Border>
+
+        <ListView Grid.Row="1"
+                  x:Name="ProgramListView"
+                  ItemsSource="{Binding Programs}"
+                  SelectionMode="None"
+                  Padding="12,8">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:ProgramItem">
+                    <Grid Padding="8,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind DisplayTitle}"
+                                   FontSize="16"
+                                   Foreground="White"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{x:Bind DisplayTime}"
+                                   FontSize="14"
+                                   Foreground="#A9B8D4"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,0,0" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Grid Grid.Row="2" Padding="16,12" BorderBrush="#26FFFFFF" BorderThickness="0,1,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="设置"
+                    Command="{Binding OpenGeneralSettingsCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,0,6,0"
+                    CornerRadius="6" />
+            <Button Grid.Column="1"
+                    Content="下一个节目"
+                    Command="{Binding NextProgramCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="6,0"
+                    CornerRadius="6" />
+            <Button Grid.Column="2"
+                    Content="节目设置"
+                    Command="{Binding OpenProgramSettingsCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="6,0,0,0"
+                    CornerRadius="6" />
+        </Grid>
+    </Grid>
+
+</Window>

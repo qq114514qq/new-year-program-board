@@ -1,0 +1,57 @@
+name: 构建元旦节目表（免安装单文件 exe）
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # 主方案：Windows App SDK 1.5 + .NET 8 支持 dotnet publish 未打包单文件自包含应用
+      - name: 发布免安装单文件 exe
+        shell: pwsh
+        run: >
+          dotnet publish NewYearProgramBoard/NewYearProgramBoard.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:WindowsPackageType=None -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+
+      # 若上面的 dotnet publish 在 WinUI 3 上不可用，注释掉上面两步并启用下面两步（官方未打包 MSBuild 方案）：
+      # - name: 还原（MSBuild 备用方案）
+      #   shell: pwsh
+      #   run: >
+      #     msbuild NewYearProgramBoard.sln /t:Restore
+      #     /p:Configuration=Release /p:RuntimeIdentifier=win-x64
+      #     /p:WindowsPackageType=None /p:SelfContained=true
+      #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
+      #     /p:IncludeNativeLibrariesForSelfExtract=true
+      #
+      # - name: 发布（MSBuild 备用方案）
+      #   shell: pwsh
+      #   run: >
+      #     msbuild NewYearProgramBoard.sln /t:Publish
+      #     /p:Configuration=Release /p:RuntimeIdentifier=win-x64
+      #     /p:WindowsPackageType=None /p:SelfContained=true
+      #     /p:WindowsAppSDKSelfContained=true /p:PublishSingleFile=true
+      #     /p:IncludeNativeLibrariesForSelfExtract=true
+      #     /p:PublishDir=publish\
+
+      - name: 上传单文件 exe 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewYearProgramBoard-win-x64
+          path: publish/*.exe
+          if-no-files-found: error
+          retention-days: 30

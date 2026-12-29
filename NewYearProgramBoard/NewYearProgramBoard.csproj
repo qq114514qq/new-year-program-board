@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 目标框架：Windows App SDK 1.5 + .NET 8，最低支持 Windows 10 1809 (17763) -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>NewYearProgramBoard</RootNamespace>
+    <ApplicationName>元旦节目表</ApplicationName>
+    <UseWinUI>true</UseWinUI>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <!-- 免安装：不打 MSIX 包，不要求签名证书，直接产出可双击运行的 exe -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- 自包含：大屏无需预装 .NET 8 或 Windows App SDK 运行时 -->
+    <SelfContained>true</SelfContained>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- 单文件发布：把托管 DLL 与原生 DLL 都嵌进一个 exe -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <DebugType>embedded</DebugType>
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.5.240428000" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.3235" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 把仓库根目录的示例节目表内嵌进 exe：手机改完 programs.txt 后 push，CI 出包即自带新内容 -->
+    <EmbeddedResource Include="..\programs.txt" LogicalName="NewYearProgramBoard.programs.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,46 @@
+<Window
+    x:Class="NewYearProgramBoard.Views.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 设置窗口：独立 AppWindow + NavigationView（左栏：节目 / 其它 / 关于） -->
+    <Grid x:Name="Root"
+          Background="#F21B1F2E"
+          BorderBrush="#40FFFFFF"
+          BorderThickness="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Padding="18,0" BorderBrush="#26FFFFFF" BorderThickness="0,0,0,1">
+            <TextBlock Text="设置"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="White"
+                       VerticalAlignment="Center" />
+            <Button Content="关闭"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    CornerRadius="6"
+                    Click="OnCloseClick" />
+        </Grid>
+
+        <NavigationView Grid.Row="1"
+                        x:Name="NavView"
+                        PaneDisplayMode="Left"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False"
+                        PaneBackground="#141824"
+                        Background="Transparent"
+                        SelectionChanged="OnSelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="节目" Tag="Program" />
+                <NavigationViewItem Content="其它" Tag="Other" />
+                <NavigationViewItem Content="关于" Tag="About" />
+            </NavigationView.MenuItems>
+            <Frame x:Name="ContentFrame" />
+        </NavigationView>
+    </Grid>
+
+</Window>
