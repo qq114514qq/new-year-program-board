@@ -20,13 +20,15 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- 只声明 win-x64，避免 Windows App SDK 注入的旧 win10-* RID 在较新 SDK 下触发 NETSDK1083 -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <DebugType>embedded</DebugType>
     <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.5.240428000" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.3235" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1" />
   </ItemGroup>
 
   <ItemGroup>
